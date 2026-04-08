@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Crown & Brim</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />
+</head>
+<body class="font-sans text-crown-charcoal bg-crown-cream antialiased selection:bg-crown-cyan selection:text-crown-charcoal">
+    
+    <!-- Frosted Glass Sticky Navigation -->
+    <header class="fixed top-0 w-full z-50 backdrop-blur-md bg-white/30 border-b border-white/20 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Left: Minimalist Hamburger (Mobile/Desktop) -->
+                <div class="flex items-center">
+                    <button type="button" class="p-2 -ml-2 text-crown-charcoal hover:text-crown-crimson transition-colors" aria-label="Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <!-- Desktop Nav Links (Optional based on design, hidden on mobile) -->
+                    <nav class="hidden md:flex ml-8 space-x-8">
+                        <a asp-controller="Product" asp-action="Index" class="text-sm font-medium tracking-wide hover:text-crown-cyan transition-colors">SHOP ALL</a>
+                        <a asp-controller="Product" asp-action="Index" asp-route-categorySlug="fedoras" class="text-sm font-medium tracking-wide hover:text-crown-cyan transition-colors">FEDORAS</a>
+                        <a asp-controller="CustomHat" asp-action="Index" class="text-sm font-bold tracking-wide text-crown-charcoal hover:text-crown-cyan transition-colors underline decoration-crown-crimson decoration-2 underline-offset-4">BESPOKE / CUSTOM</a>
+                    </nav>
+                </div>
+
+                <!-- Center: Serif Logo -->
+                <div class="flex-shrink-0 flex items-center justify-center absolute left-1/2 -translate-x-1/2">
+                    <a asp-area="" asp-controller="Home" asp-action="Index" class="font-display text-2xl md:text-3xl font-bold tracking-tight">
+                        CROWN <span class="text-crown-cyan px-1">&amp;</span> BRIM
+                    </a>
+                </div>
+
+                <!-- Right: Shopping Bag -->
+                <div class="flex items-center space-x-4">
+                    <partial name="_LoginPartial" />
+                    
+                    <a asp-controller="Cart" asp-action="Index" class="p-2 -mr-2 text-crown-charcoal hover:text-crown-crimson transition-colors relative group" aria-label="Cart">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <!-- Optional Cart Badge -->
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-crown-crimson rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main role="main" class="min-h-screen pt-20">
+        @RenderBody()
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="bg-crown-charcoal text-crown-cream py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0">
+                <span class="font-display text-xl font-bold">CROWN &amp; BRIM</span>
+                <p class="text-sm text-crown-cream/60 mt-2">&copy; @DateTime.Now.Year - Quiet Luxury.</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-sm text-crown-cream/80 hover:text-crown-cyan transition-colors">Instagram</a>
+                <a href="#" class="text-sm text-crown-cream/80 hover:text-crown-cyan transition-colors">Terms</a>
+                <a href="#" class="text-sm text-crown-cream/80 hover:text-crown-cyan transition-colors">Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

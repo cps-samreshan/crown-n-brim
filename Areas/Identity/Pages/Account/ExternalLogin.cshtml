@@ -1,0 +1,80 @@
+﻿@page
+@model CrownAndBrim.Areas.Identity.Pages.Account.ExternalLoginModel
+@{
+    ViewData["Title"] = "Complete Registration";
+}
+
+<div class="min-h-screen bg-crown-cream flex flex-col md:flex-row">
+    <!-- Left Column: Editorial Graphic -->
+    <div class="hidden md:flex md:w-1/2 bg-crown-charcoal relative overflow-hidden flex-col justify-between p-12">
+        <!-- Abstract Dark Shape Background -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_#2A2A2A,_#121212)] z-0"></div>
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl z-0"></div>
+
+        <div class="relative z-10">
+            <h1 class="font-display text-white text-4xl md:text-6xl font-bold tracking-tight mb-4">
+                Secure your<br/>Place.
+            </h1>
+            <p class="font-sans text-white/60 text-lg max-w-md font-light leading-relaxed">
+                You've authenticated with <strong class="text-white">@Model.ProviderDisplayName</strong>. Complete your profile to finalize your entry into the atelier.
+            </p>
+        </div>
+        
+        <div class="relative z-10">
+             <div class="w-12 h-1 bg-white/20 mb-8"></div>
+             <p class="font-display text-white italic text-xl">"Details are not the details. They make the design."</p>
+        </div>
+    </div>
+
+    <!-- Right Column: Registration Form -->
+    <div class="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:flex-none lg:px-20 xl:px-24">
+        <div class="mx-auto w-full max-w-sm lg:w-96">
+            <div>
+                <h2 class="mt-6 text-3xl font-display font-bold text-crown-charcoal tracking-tight">
+                    Finalize Account
+                </h2>
+                <p class="mt-2 text-sm text-crown-charcoal/60 uppercase tracking-widest font-sans">
+                    Complete your registration details
+                </p>
+            </div>
+
+            <div class="mt-8">
+                <form asp-page-handler="Confirmation" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="space-y-6">
+                    <div asp-validation-summary="ModelOnly" class="text-sm text-red-600 font-medium mb-4" role="alert"></div>
+                    
+                    <div>
+                        <label asp-for="Input.FullName" class="block text-xs font-bold text-crown-charcoal uppercase tracking-widest mb-1"></label>
+                        <input asp-for="Input.FullName" class="appearance-none block w-full px-3 py-3 border border-crown-charcoal/40 bg-transparent rounded-none shadow-sm placeholder-crown-charcoal/30 text-crown-charcoal focus:outline-none focus:ring-2 focus:ring-crown-charcoal focus:border-crown-charcoal sm:text-sm transition-shadow" aria-required="true" placeholder="Confirm your full name" />
+                        <span asp-validation-for="Input.FullName" class="text-xs text-red-600 mt-1 block font-medium"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="Input.Email" class="block text-xs font-bold text-crown-charcoal uppercase tracking-widest mb-1"></label>
+                        <input asp-for="Input.Email" readonly class="appearance-none block w-full px-3 py-3 border border-crown-charcoal/10 bg-crown-cream/50 text-crown-charcoal/50 rounded-none shadow-sm cursor-not-allowed sm:text-sm" aria-required="true" />
+                        <span asp-validation-for="Input.Email" class="text-xs text-red-600 mt-1 block font-medium"></span>
+                    </div>
+                    
+                    <div class="flex items-center mt-6 p-4 border border-crown-charcoal/10 bg-white">
+                         <input asp-for="Input.IsVendor" class="h-4 w-4 text-crown-charcoal focus:ring-crown-charcoal border-crown-charcoal/40 rounded transition-colors cursor-pointer" />
+                         <div class="ml-3 text-sm">
+                             <label asp-for="Input.IsVendor" class="font-bold text-crown-charcoal cursor-pointer select-none">
+                                 Register as an Artisan / Vendor
+                             </label>
+                             <p class="text-crown-charcoal/60 mt-1">Accept bespoke custom hat requests.</p>
+                         </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full flex justify-center py-4 px-4 border border-transparent rounded-none shadow-sm text-sm font-bold uppercase tracking-[0.2em] text-white bg-crown-charcoal hover:bg-white hover:text-crown-charcoal hover:border-crown-charcoal focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-crown-charcoal transition-all duration-300">
+                            Confirm & Register
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

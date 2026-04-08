@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Inquiry Received";
+}
+
+<div class="min-h-screen bg-crown-cream pt-32 pb-24 flex items-center justify-center">
+    <div class="max-w-xl w-full mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-crown-cyan/10 mb-8 border border-crown-cyan/20">
+             <svg class="w-12 h-12 text-crown-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        
+        <h1 class="font-display text-4xl font-bold text-crown-charcoal mb-4">Inquiry Received</h1>
+        <p class="font-sans text-crown-charcoal/70 leading-relaxed max-w-md mx-auto mb-10 text-lg">
+            Your vision has been recorded. An artisan will review your request and get back to you with a quote and estimated timeline.
+        </p>
+
+        <a asp-controller="Home" asp-action="Index" class="inline-block px-8 py-4 bg-crown-charcoal text-crown-cream text-sm font-bold uppercase tracking-[0.2em] hover:bg-crown-crimson transition-colors w-full sm:w-auto shadow-lg shadow-crown-charcoal/10">Return to Gallery</a>
+    </div>
+</div>

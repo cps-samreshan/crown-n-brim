@@ -1,0 +1,89 @@
+@model IEnumerable<CrownAndBrim.Models.ViewModels.CartItemViewModel>
+
+@{
+    ViewData["Title"] = "Your Cart";
+}
+
+<div class="min-h-screen bg-crown-cream pt-32 pb-24">
+    <div class="max-w-4xl mx-auto px-4">
+        
+        <h1 class="font-display text-4xl md:text-5xl font-bold text-crown-charcoal mb-12">Your Cart</h1>
+        
+        @if (!Model.Any())
+        {
+            <div class="text-center py-24 border-t border-b border-crown-charcoal/10">
+                <p class="font-sans text-crown-charcoal/60 mb-6 uppercase tracking-widest text-sm">Your cart is elegantly empty.</p>
+                <a asp-controller="Home" asp-action="Index" class="inline-flex h-12 px-8 items-center justify-center bg-crown-charcoal text-crown-cream hover:bg-crown-crimson transition-colors rounded-lg font-medium text-sm tracking-wide">
+                    CONTINUE SHOPPING
+                </a>
+            </div>
+        }
+        else
+        {
+            <!-- Cart Items List -->
+            <div class="space-y-8 mb-16 border-t border-crown-charcoal/10 pt-8">
+                @foreach (var item in Model)
+                {
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 group">
+                        
+                        <!-- Mini Thumbnail -->
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 bg-white rounded-2xl flex items-center justify-center flex-shrink-0 drop-shadow-sm border border-crown-charcoal/5">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" alt="@item.ProductName" class="w-3/4 h-auto drop-shadow-md" />
+                            }
+                            else
+                            {
+                                <span class="font-display italic text-xs text-crown-charcoal/30">C&amp;B</span>
+                            }
+                        </div>
+                        
+                        <!-- Details -->
+                        <div class="flex-grow">
+                            <h3 class="font-display text-xl text-crown-charcoal font-medium">@item.ProductName</h3>
+                            <p class="font-sans text-xs text-crown-charcoal/50 uppercase tracking-wider mt-1 mb-2">@item.BrimStyle • @item.Material</p>
+                            
+                            <div class="flex items-center gap-4 text-sm mt-3">
+                                <span class="tabular-nums font-medium text-crown-charcoal">Qty: @item.Quantity</span>
+                                <span class="text-crown-charcoal/30">|</span>
+                                <span class="tabular-nums font-medium text-crown-charcoal">@item.UnitPrice.ToString("C") ea</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Price & Remove -->
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto mt-4 sm:mt-0">
+                            <span class="font-sans font-medium text-lg tabular-nums">@item.TotalPrice.ToString("C")</span>
+                            
+                            <form asp-action="RemoveFromCart" method="post" class="sm:mt-4">
+                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                <button type="submit" class="text-crown-charcoal/40 hover:text-crown-crimson transition-colors p-2 -mr-2" aria-label="Remove item">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Footer & Checkout Action -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 pt-8 border-t border-crown-charcoal/10">
+                <div class="max-w-xs">
+                    <p class="font-sans text-sm text-crown-charcoal/60 leading-relaxed mb-4">Taxes and shipping calculated at checkout. Complimentary returns within 30 days.</p>
+                </div>
+                
+                <div class="w-full md:w-auto flex flex-col items-end">
+                    <div class="flex justify-between w-full md:w-64 mb-6">
+                        <span class="font-display text-lg text-crown-charcoal">Subtotal</span>
+                        <span class="font-sans text-xl font-medium tabular-nums text-crown-charcoal">
+                            @Model.Sum(i => i.TotalPrice).ToString("C")
+                        </span>
+                    </div>
+                    
+                    <a asp-controller="Cart" asp-action="Checkout" class="w-full md:w-80 h-14 bg-crown-cyan text-crown-charcoal flex items-center justify-center font-bold tracking-widest uppercase rounded-lg hover:bg-crown-crimson hover:text-white transition-all shadow-lg hover:shadow-crown-crimson/30">
+                        Proceed to Checkout
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

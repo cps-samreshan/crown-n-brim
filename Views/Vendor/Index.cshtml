@@ -1,0 +1,50 @@
+@model CrownAndBrim.Models.VendorProfile
+
+@{
+    ViewData["Title"] = "Vendor Dashboard";
+}
+
+<div class="min-h-screen bg-crown-cream pt-32 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="bg-crown-charcoal rounded-2xl p-10 md:p-16 mb-12 flex flex-col md:flex-row justify-between items-start md:items-center relative overflow-hidden text-crown-cream shadow-xl">
+             <div class="absolute -right-20 -top-20 w-64 h-64 bg-crown-cyan rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+            
+            <div class="relative z-10">
+                <h1 class="font-display text-4xl md:text-5xl font-bold mb-2">@Model.StoreName</h1>
+                <p class="font-sans text-sm text-crown-cream/70 uppercase tracking-widest max-w-xl">@Model.Description</p>
+                <div class="mt-4 flex items-center">
+                    <span class="relative flex h-3 w-3 mr-2">
+                        @if (Model.AcceptsCustomRequests) {
+                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-crown-cyan opacity-75"></span>
+                             <span class="relative inline-flex rounded-full h-3 w-3 bg-crown-cyan"></span>
+                        } else {
+                             <span class="relative inline-flex rounded-full h-3 w-3 bg-crown-cream/20"></span>
+                        }
+                    </span>
+                    <span class="text-xs font-bold uppercase tracking-widest">
+                        @(Model.AcceptsCustomRequests ? "Accepting Custom Orders" : "Not Accepting Customs")
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <a asp-action="Products" class="group block bg-white p-8 border border-crown-charcoal/10 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="flex justify-between items-center mb-4">
+                    <p class="font-sans text-sm text-crown-charcoal/50 font-medium uppercase tracking-wider">Your Listings</p>
+                    <svg class="w-6 h-6 text-crown-charcoal/30 group-hover:text-crown-cyan transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </div>
+                <p class="font-display text-5xl font-bold text-crown-charcoal drop-shadow-sm group-hover:-translate-y-1 transition-transform">@ViewBag.ProductsCount</p>
+            </a>
+            
+            <a asp-action="CustomRequests" class="group block bg-white p-8 border border-crown-charcoal/10 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300">
+                <div class="flex justify-between items-center mb-4">
+                    <p class="font-sans text-sm text-crown-charcoal/50 font-medium uppercase tracking-wider">Custom Requests</p>
+                    <svg class="w-6 h-6 text-crown-charcoal/30 group-hover:text-crown-cyan transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </div>
+                <p class="font-display text-5xl font-bold text-crown-charcoal drop-shadow-sm group-hover:-translate-y-1 transition-transform">@ViewBag.RequestsCount</p>
+            </a>
+        </div>
+    </div>
+</div>

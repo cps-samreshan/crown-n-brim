@@ -1,0 +1,90 @@
+@model IEnumerable<CrownAndBrim.Models.Product>
+
+@{
+    ViewData["Title"] = "Shop All";
+}
+
+<div class="min-h-screen bg-crown-cream pt-32 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Headers & Filters -->
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-crown-charcoal/10 pb-8 gap-6">
+            <div>
+                <h1 class="font-display text-4xl md:text-5xl font-bold text-crown-charcoal">The Collection</h1>
+                <p class="font-sans text-sm text-crown-charcoal/60 mt-2 uppercase tracking-widest">@Model.Count() Pieces Available</p>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <form asp-action="Index" method="get" class="flex gap-2">
+                    <input type="text" name="searchString" value="@ViewBag.CurrentFilter" placeholder="Search pieces..." class="bg-transparent border-b border-crown-charcoal/30 focus:border-crown-charcoal focus:outline-none px-2 py-1 font-sans text-sm w-48 transition-colors" />
+                    <button type="submit" class="text-crown-charcoal/60 hover:text-crown-charcoal transition-colors p-1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </button>
+                </form>
+                
+                <div class="h-6 w-px bg-crown-charcoal/20"></div>
+                
+                <form asp-action="Index" method="get">
+                    <!-- Maintain context -->
+                    @if (!string.IsNullOrEmpty(ViewBag.CurrentFilter)) { <input type="hidden" name="searchString" value="@ViewBag.CurrentFilter" /> }
+                    <select name="sortOrder" onchange="this.form.submit()" class="bg-transparent text-sm font-sans font-medium text-crown-charcoal border-none focus:ring-0 cursor-pointer">
+                        <option value="">Sort by: Featured</option>
+                        <option value="price_asc" selected="@(ViewBag.CurrentSort == "price_asc")">Price: Low to High</option>
+                        <option value="price_desc" selected="@(ViewBag.CurrentSort == "price_desc")">Price: High to Low</option>
+                    </select>
+                </form>
+            </div>
+        </div>
+
+        <!-- Product Grid (re-using the minimalist cards from Home) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
+            @foreach (var product in Model)
+            {
+               <div class="group relative flex flex-col cursor-pointer" onclick="location.href='@Url.Action("Details", "Product", new { id = product.Id })'">
+                    
+                    <!-- Floating Product Image -->
+                    <div class="relative w-full aspect-[4/3] mb-6 flex items-center justify-center bg-white/50 rounded-2xl border border-crown-charcoal/5">
+                        <div class="absolute inset-0 bg-white shadow-[0_20px_40px_-15px_rgba(0,0,0,0.03)] rounded-2xl group-hover:shadow-[0_30px_50px_-15px_rgba(0,0,0,0.08)] transition-shadow duration-500"></div>
+                        
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                             <img src="@product.ImageUrl" alt="@product.Name" class="relative z-10 w-2/3 h-auto drop-shadow-md group-hover:-translate-y-2 group-hover:scale-105 transition-all duration-700 ease-out" />
+                        }
+                        else
+                        {
+                             <div class="relative z-10 w-24 h-24 bg-crown-cream rounded-full drop-shadow-md flex items-center justify-center group-hover:-translate-y-2 group-hover:scale-105 transition-all duration-700 ease-out border border-crown-charcoal/5">
+                                 <span class="font-display italic text-sm text-crown-charcoal/30">C&amp;B</span>
+                             </div>
+                        }
+                        
+                         <!-- Quick Add to Cart minimal button -->
+                        <form asp-controller="Cart" asp-action="AddToCart" method="post" class="absolute bottom-4 right-4 z-20 md:opacity-0 group-hover:opacity-100 transition-opacity">
+                            <input type="hidden" name="productId" value="@product.Id" />
+                            <button type="submit" class="w-8 h-8 bg-crown-charcoal text-crown-cream rounded-full flex items-center justify-center hover:bg-crown-crimson transition-colors shadow-lg" aria-label="Add abstract to cart">
+                               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Product Info -->
+                    <div>
+                        <h3 class="font-display font-medium text-lg text-crown-charcoal mb-1">@product.Name</h3>
+                        <div class="flex justify-between items-center">
+                            <p class="font-sans text-xs text-crown-charcoal/50 uppercase tracking-widest truncate max-w-[70%]">@product.Category?.Name</p>
+                            <span class="font-sans font-medium text-sm tabular-nums text-crown-charcoal">@product.Price.ToString("C")</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        
+        @if (!Model.Any())
+        {
+            <div class="py-20 text-center">
+                <p class="font-display italic text-2xl text-crown-charcoal/40">No pieces found matching your criteria.</p>
+                <a asp-action="Index" class="inline-block mt-6 text-sm font-bold tracking-widest text-crown-charcoal hover:text-crown-crimson uppercase transition-colors border-b border-crown-charcoal/20 pb-1">Reset Filters</a>
+            </div>
+        }
+
+    </div>
+</div>

@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "Bespoke Requests";
+}
+
+<div class="min-h-screen bg-crown-cream pt-32 pb-24 relative overflow-hidden">
+    <!-- Split backdrop -->
+    <div class="absolute inset-0 top-0 h-[40vh] bg-crown-charcoal z-0"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 pt-8">
+            <h1 class="font-display text-5xl md:text-6xl font-bold text-crown-cream mb-4">The Atelier</h1>
+            <p class="font-sans text-sm md:text-base text-crown-cream/70 uppercase tracking-[0.2em] max-w-2xl mx-auto leading-relaxed">Commission a masterpiece. Describe your vision, select a master hatter, and we will forge it into reality.</p>
+        </div>
+
+        <div class="bg-white p-8 md:p-12 shadow-2xl rounded-2xl border border-crown-charcoal/10">
+            <form asp-action="SubmitRequest" method="post" class="space-y-8">
+                
+                <div>
+                    <label for="vendorId" class="block text-xs font-bold text-crown-charcoal uppercase tracking-widest mb-3">Select a Master Hatter (Optional)</label>
+                    <div class="relative">
+                        <select name="vendorId" id="vendorId" class="block w-full appearance-none rounded-none border-b-2 border-crown-charcoal/20 bg-transparent py-4 pl-3 pr-10 text-base font-medium text-crown-charcoal focus:border-crown-cyan focus:outline-none sm:text-sm transition-colors cursor-pointer">
+                            <option value="">Any Available Artisan</option>
+                            @foreach (var vendor in ViewBag.Vendors)
+                            {
+                                <option value="@vendor.Id">@vendor.StoreName</option>
+                            }
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+                            <svg class="h-5 w-5 text-crown-charcoal/40" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" /></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="description" class="block text-xs font-bold text-crown-charcoal uppercase tracking-widest mb-3">The Vision</label>
+                    <textarea name="description" id="description" rows="5" required class="block w-full rounded-none border border-crown-charcoal/20 bg-crown-cream/30 p-4 text-base text-crown-charcoal placeholder:text-crown-charcoal/30 focus:border-crown-cyan focus:ring-0 sm:text-sm transition-colors resize-none" placeholder="Describe the brim width, the felt color, the ribbon style... Be as specific or as poetic as you desire."></textarea>
+                </div>
+
+                <div>
+                    <label for="inspirationImageUrl" class="block text-xs font-bold text-crown-charcoal uppercase tracking-widest mb-3">Inspiration URL</label>
+                    <div class="relative">
+                       <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-crown-charcoal/30">
+                           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                       </span>
+                       <input type="url" name="inspirationImageUrl" id="inspirationImageUrl" placeholder="Link to an image (e.g., Pinterest, Imgur)" class="block w-full rounded-none border-b-2 border-crown-charcoal/20 bg-transparent py-4 pl-10 pr-3 text-base text-crown-charcoal focus:border-crown-cyan focus:outline-none sm:text-sm transition-colors" />
+                    </div>
+                </div>
+                
+                <div class="pt-6">
+                    <button type="submit" class="w-full bg-crown-charcoal py-4 text-sm font-bold uppercase tracking-[0.2em] text-crown-cream hover:bg-crown-crimson transition-colors shadow-lg shadow-crown-charcoal/20">
+                        Submit Inquiry
+                    </button>
+                    <p class="text-center text-xs text-crown-charcoal/50 mt-4 leading-relaxed max-w-md mx-auto">By submitting this inquiry, you understand that this is a request for a quote, not a finalized purchase. An artisan will review and respond shortly.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

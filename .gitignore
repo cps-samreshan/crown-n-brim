@@ -1,0 +1,34 @@
+# .gitignore for .NET and Node.js
+
+# .NET
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docuser
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docuser
+*.sublime-project
+*.sublime-workspace
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# TailWind/CSS
+tailwindcss

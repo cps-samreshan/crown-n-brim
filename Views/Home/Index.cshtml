@@ -1,0 +1,106 @@
+﻿@model IEnumerable<CrownAndBrim.Models.Product>
+
+@{
+    ViewData["Title"] = "The Formal Collection";
+}
+
+<!-- Hero Section: Split Screen Aesthetic -->
+<section class="relative w-full h-[60vh] md:h-[70vh] bg-wavy-split overflow-hidden flex items-center justify-center">
+    
+    <!-- Floating Center Image Base Shape -->
+   <div class="relative z-10 w-64 h-64 md:w-96 md:h-96">
+       <!-- If we had an actual transparent high-res image of a floating fedora, it would go here. -->
+       <!-- Using a placeholder shape with a strong drop shadow to simulate the elegant floating effect -->
+       <div class="absolute inset-0 bg-crown-charcoal/5 backdrop-blur-sm rounded-full drop-shadow-2xl border border-white/10 flex items-center justify-center -rotate-12 transition-transform hover:rotate-0 duration-700">
+            <!-- Simulated floating hat shape or logo placeholder -->
+            <svg class="w-24 h-24 md:w-32 md:h-32 text-crown-charcoal opacity-90" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M2 18V20H22V18H18C16.8954 18 16 17.1046 16 16V10C16 7.79086 14.2091 6 12 6C9.79086 6 8 7.79086 8 10V16C8 17.1046 7.10457 18 6 18H2Z" />
+                <path d="M7 10C7 7.23858 9.23858 5 12 5C14.7614 5 17 7.23858 17 10V16H7V10Z" opacity="0.5"/>
+            </svg>
+       </div>
+   </div>
+
+    <!-- Massive Serif Text Overlaid -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+        <h1 class="font-display text-5xl md:text-8xl lg:text-[10rem] font-bold text-center tracking-tighter text-crown-charcoal/20 select-none">
+            THE<br />FORMAL<br />COLLECTION
+        </h1>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
+        <p class="font-display italic text-sm md:text-base tracking-widest text-crown-charcoal/60 uppercase">Discover Quiet Luxury</p>
+    </div>
+</section>
+
+<!-- Text-Based Category Navigation (Horizontal Scroll) -->
+<nav class="max-w-7xl mx-auto px-4 py-12 flex overflow-x-auto border-b border-crown-charcoal/10 hide-scrollbar space-x-12">
+    <a href="#" class="font-display font-medium text-lg text-crown-charcoal hover:text-crown-cyan border-b-2 border-transparent hover:border-crown-cyan transition-all whitespace-nowrap px-2">ALL</a>
+    <a href="#" class="font-display font-medium text-lg text-crown-charcoal/50 hover:text-crown-charcoal border-b-2 border-transparent hover:border-crown-charcoal transition-all whitespace-nowrap px-2">SNAPBACKS</a>
+    <a href="#" class="font-display font-medium text-lg text-crown-charcoal/50 hover:text-crown-charcoal border-b-2 border-transparent hover:border-crown-charcoal transition-all whitespace-nowrap px-2">FEDORAS</a>
+    <a href="#" class="font-display font-medium text-lg text-crown-charcoal/50 hover:text-crown-charcoal border-b-2 border-transparent hover:border-crown-charcoal transition-all whitespace-nowrap px-2">BEANIES</a>
+    <a href="#" class="font-display font-medium text-lg text-crown-charcoal/50 hover:text-crown-charcoal border-b-2 border-transparent hover:border-crown-charcoal transition-all whitespace-nowrap px-2">PANAMAS</a>
+</nav>
+
+<!-- Featured Grid (2-Column Minimalist) -->
+<section class="max-w-7xl mx-auto px-4 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-20">
+        
+        @foreach (var product in Model)
+        {
+            <div class="group relative flex flex-col pt-12 cursor-pointer" onclick="location.href='@Url.Action("Details", "Product", new { id = product.Id })'">
+                
+                <!-- Floating Product Image -->
+                <div class="relative w-full aspect-[4/3] mb-6 flex items-center justify-center">
+                    <div class="absolute inset-0 bg-white shadow-[0_35px_60px_-15px_rgba(0,0,0,0.05)] rounded-3xl group-hover:shadow-[0_45px_65px_-15px_rgba(0,0,0,0.1)] transition-shadow duration-500"></div>
+                    
+                    @if (!string.IsNullOrEmpty(product.ImageUrl))
+                    {
+                         <img src="@product.ImageUrl" alt="@product.Name" class="relative z-10 w-2/3 h-auto drop-shadow-xl group-hover:-translate-y-4 group-hover:scale-105 transition-all duration-700 ease-out" />
+                    }
+                    else
+                    {
+                        <!-- Elegant Placeholder if no image URL -->
+                         <div class="relative z-10 w-32 h-32 md:w-48 md:h-48 bg-crown-cream rounded-full drop-shadow-xl flex items-center justify-center group-hover:-translate-y-4 group-hover:scale-105 transition-all duration-700 ease-out border border-crown-charcoal/5">
+                             <span class="font-display italic text-crown-charcoal/30">C&amp;B</span>
+                         </div>
+                    }
+                    
+                    <!-- Minimal Heart Icon (Wishlist) -->
+                    <button type="button" class="absolute top-6 right-6 z-20 text-crown-charcoal/20 hover:text-crown-crimson transition-colors md:opacity-0 group-hover:opacity-100">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                    
+                     <!-- Quick Add to Cart minimal button -->
+                    <form asp-controller="Cart" asp-action="AddToCart" method="post" class="absolute bottom-6 right-6 z-20 md:opacity-0 group-hover:opacity-100 transition-opacity">
+                        <input type="hidden" name="productId" value="@product.Id" />
+                        <button type="submit" class="w-10 h-10 bg-crown-charcoal text-crown-cream rounded-full flex items-center justify-center hover:bg-crown-crimson transition-colors shadow-lg shadow-crown-charcoal/20" aria-label="Add abstract to cart">
+                           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Product Info (Clean Sans-Serif, No borders) -->
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-display font-medium text-xl md:text-2xl text-crown-charcoal mb-1">@product.Name</h3>
+                        <p class="font-sans text-sm text-crown-charcoal/60 uppercase tracking-widest">@product.BrimStyle • @product.Material</p>
+                    </div>
+                    <span class="font-sans font-medium text-lg tabular-nums">@product.Price.ToString("C")</span>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Inline style just for hiding the scrollbar physically but allowing scroll on mobile -->
+<style>
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+</style>

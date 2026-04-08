@@ -1,0 +1,9 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer utilities {
+    .bg-wavy-split {
+        background: radial-gradient(circle at top right, #FFFFFF 0%, #F7F5F0 100%);
+    }
+}

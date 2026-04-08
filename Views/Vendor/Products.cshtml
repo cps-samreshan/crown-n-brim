@@ -1,0 +1,40 @@
+@model IEnumerable<CrownAndBrim.Models.Product>
+
+@{
+    ViewData["Title"] = "Your Listings";
+}
+
+<div class="min-h-screen bg-crown-cream pt-32 pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <a asp-action="Index" class="text-sm font-sans font-medium text-crown-cyan hover:text-crown-charcoal transition-colors uppercase tracking-widest mb-8 inline-block">&larr; Dashboard</a>
+        
+        <div class="flex justify-between items-end mb-12 border-b border-crown-charcoal/10 pb-6">
+            <h1 class="font-display text-4xl font-bold text-crown-charcoal">Your Hat Listings</h1>
+            <a href="#" class="px-6 py-3 bg-crown-charcoal text-crown-cream text-sm font-bold uppercase tracking-widest hover:bg-crown-crimson transition-colors">Add New Hat</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            @foreach (var product in Model)
+            {
+                <div class="bg-white p-4 border border-crown-charcoal/5 shadow-sm rounded-lg flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-square bg-crown-cream rounded border border-crown-charcoal/5 mb-4 flex items-center justify-center overflow-hidden">
+                            @if(!string.IsNullOrEmpty(product.ImageUrl)) {
+                                <img src="@product.ImageUrl" class="w-2/3 object-contain drop-shadow" />
+                            } else {
+                                <span class="font-display italic text-crown-charcoal/20">C&amp;B</span>
+                            }
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-crown-charcoal mb-1">@product.Name</h3>
+                        <p class="font-sans text-xs text-crown-charcoal/60 uppercase tracking-wider mb-2">@product.Category?.Name</p>
+                        <p class="font-sans font-medium text-crown-charcoal">@product.Price.ToString("C")</p>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center text-sm border-t border-crown-charcoal/5 pt-3">
+                        <span class="text-crown-charcoal/60">Stock: <strong class="text-crown-charcoal">@product.StockQuantity</strong></span>
+                        <a href="#" class="text-crown-cyan font-semibold hover:text-crown-charcoal transition-colors">Edit</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

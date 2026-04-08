@@ -1,0 +1,36 @@
+@using Microsoft.AspNetCore.Identity
+@using CrownAndBrim.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="flex items-center gap-4">
+@if (SignInManager.IsSignedIn(User))
+{
+    @if (User.IsInRole("Admin"))
+    {
+        <li>
+            <a asp-controller="Admin" asp-action="Index" class="text-sm font-bold tracking-widest text-crown-charcoal hover:text-crown-cyan transition-colors uppercase">Admin Panel</a>
+        </li>
+    }
+    @if (User.IsInRole("Vendor"))
+    {
+        <li>
+            <a asp-controller="Vendor" asp-action="Index" class="text-sm font-bold tracking-widest text-crown-charcoal hover:text-crown-cyan transition-colors uppercase">Vendor Dashboard</a>
+        </li>
+    }
+    <li>
+        <a asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage" class="text-xs font-bold uppercase tracking-widest text-crown-charcoal/60 hover:text-crown-charcoal transition-colors">Hello, @(UserManager.GetUserAsync(User).Result?.FullName ?? User.Identity?.Name)!</a>
+    </li>
+    <li>
+        <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+            <button type="submit" class="text-xs font-bold uppercase tracking-widest text-crown-charcoal hover:text-crown-crimson transition-colors">Sign Out</button>
+        </form>
+    </li>
+}
+else
+{
+    <li>
+        <a asp-area="Identity" asp-page="/Account/Login" class="text-xs font-bold uppercase tracking-[0.2em] text-crown-charcoal hover:text-crown-cyan px-4 py-2 border-b-2 border-transparent hover:border-crown-cyan transition-all">Sign In</a>
+    </li>
+}
+</ul>

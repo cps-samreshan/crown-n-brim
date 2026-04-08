@@ -1,0 +1,146 @@
+@model CrownAndBrim.Models.ViewModels.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Secure Checkout";
+}
+
+<div class="min-h-screen bg-wavy-split py-24 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+    <div class="w-full max-w-5xl bg-white/70 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden border border-white/40">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2">
+            
+            <!-- Left: Order Summary -->
+            <div class="bg-crown-charcoal/5 p-8 md:p-12 border-b md:border-b-0 md:border-r border-crown-charcoal/10">
+                <div class="mb-10">
+                    <h2 class="font-display text-2xl font-bold text-crown-charcoal">Order Summary</h2>
+                    <p class="font-sans text-sm text-crown-charcoal/60 mt-1 uppercase tracking-widest">Verify Your Selections</p>
+                </div>
+
+                <div class="space-y-6 mb-8 max-h-[40vh] overflow-y-auto pr-4 custom-scrollbar">
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center flex-shrink-0 drop-shadow-sm border border-crown-charcoal/5 relative">
+                                <!-- A badge for quantity -->
+                                <span class="absolute -top-2 -right-2 w-5 h-5 bg-crown-charcoal text-white text-[10px] font-bold rounded-full flex items-center justify-center">@item.Quantity</span>
+                                
+                                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                {
+                                    <img src="@item.ImageUrl" alt="@item.ProductName" class="w-3/4 h-auto" />
+                                }
+                                else
+                                {
+                                    <span class="font-display italic text-[10px] text-crown-charcoal/30">C&amp;B</span>
+                                }
+                            </div>
+                            
+                            <div class="flex-grow">
+                                <h4 class="font-display text-sm text-crown-charcoal font-medium">@item.ProductName</h4>
+                                <p class="font-sans text-[10px] text-crown-charcoal/50 uppercase tracking-wider mt-1">@item.BrimStyle</p>
+                            </div>
+                            
+                            <div class="flex-shrink-0">
+                                <span class="font-sans text-sm font-medium tabular-nums text-crown-charcoal">@item.TotalPrice.ToString("C")</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="space-y-3 pt-6 border-t border-crown-charcoal/10 text-sm">
+                    <div class="flex justify-between items-center text-crown-charcoal/70">
+                        <span>Subtotal</span>
+                        <span class="tabular-nums font-medium text-crown-charcoal">@Model.Subtotal.ToString("C")</span>
+                    </div>
+                    <div class="flex justify-between items-center text-crown-charcoal/70">
+                        <span>Shipping</span>
+                        <span class="tabular-nums font-medium text-crown-charcoal">@Model.ShippingFee.ToString("C")</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-3 mt-3 border-t border-crown-charcoal/10">
+                        <span class="font-display text-lg font-bold text-crown-charcoal">Total</span>
+                        <span class="font-sans text-xl font-bold tabular-nums text-crown-cyan tracking-tight bg-crown-charcoal px-3 py-1 rounded inline-block">@Model.Total.ToString("C")</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Dummy Payment Form -->
+            <div class="p-8 md:p-12 bg-white">
+                <div class="mb-10">
+                    <h2 class="font-display text-2xl font-bold text-crown-charcoal">Payment details</h2>
+                    <p class="font-sans text-sm text-crown-charcoal/60 mt-1 uppercase tracking-widest text-[#DC143C]">Dummy Payment System</p>
+                </div>
+
+                <form asp-action="Checkout" method="post" class="space-y-6">
+                    <div asp-validation-summary="ModelOnly" class="text-sm text-crown-crimson bg-crown-crimson/10 p-3 rounded-lg border border-crown-crimson/20"></div>
+
+                    <!-- Hidden Cart Data to persist state on postback -->
+                    @for (int i = 0; i < Model.CartItems.Count; i++)
+                    {
+                        <input type="hidden" asp-for="CartItems[i].ProductId" />
+                        <input type="hidden" asp-for="CartItems[i].Quantity" />
+                        <input type="hidden" asp-for="CartItems[i].UnitPrice" />
+                    }
+                    <input type="hidden" asp-for="Subtotal" />
+                    <input type="hidden" asp-for="ShippingFee" />
+
+                    <!-- Shipping Address -->
+                    <div>
+                        <label asp-for="ShippingAddress" class="block font-sans text-xs font-medium text-crown-charcoal/70 uppercase tracking-widest mb-2">Shipping Address</label>
+                        <input asp-for="ShippingAddress" class="w-full h-12 bg-crown-cream/30 border border-crown-charcoal/20 rounded-lg px-4 font-sans text-sm focus:outline-none focus:ring-2 focus:ring-crown-cyan focus:border-transparent transition-all placeholder-crown-charcoal/30" placeholder="123 Luxury Lane, NY 10001" required />
+                    </div>
+
+                    <!-- Dummy Card Details -->
+                    <div class="space-y-0 border border-crown-charcoal/20 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-crown-cyan focus-within:border-transparent transition-all">
+                        
+                        <div class="relative w-full border-b border-crown-charcoal/20">
+                            <label asp-for="CardNumber" class="sr-only">Card number</label>
+                            <input asp-for="CardNumber" type="text" pattern="\d{16}" class="w-full h-14 bg-transparent border-none px-4 font-sans text-sm focus:outline-none placeholder-crown-charcoal/30 tabular-nums" placeholder="Card number (16 digits)" required autocomplete="off" />
+                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-crown-charcoal/30">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                            </div>
+                        </div>
+                        
+                        <div class="flex w-full">
+                            <div class="w-1/2 border-r border-crown-charcoal/20">
+                                <label asp-for="ExpiryDate" class="sr-only">Expiration date (MM/YY)</label>
+                                <input asp-for="ExpiryDate" type="text" pattern="\d{2}/\d{2}" class="w-full h-14 bg-transparent border-none px-4 font-sans text-sm focus:outline-none placeholder-crown-charcoal/30 tabular-nums" placeholder="MM / YY" required autocomplete="off" />
+                            </div>
+                            <div class="w-1/2">
+                                <label asp-for="CVV" class="sr-only">CVC</label>
+                                <input asp-for="CVV" type="text" pattern="\d{3,4}" class="w-full h-14 bg-transparent border-none px-4 font-sans text-sm focus:outline-none placeholder-crown-charcoal/30 tabular-nums" placeholder="CVC" required autocomplete="off" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6">
+                        <button type="submit" class="w-full h-14 bg-crown-cyan text-crown-charcoal flex items-center justify-center font-bold tracking-widest uppercase rounded-lg hover:bg-crown-crimson hover:text-white transition-all shadow-lg hover:shadow-crown-crimson/30 text-sm">
+                            Pay @Model.Total.ToString("C")
+                        </button>
+                    </div>
+                    
+                    <div class="flex justify-center flex-col items-center pt-8 text-xs text-crown-charcoal/50">
+                        <div class="flex items-center gap-2 mb-2">
+                            <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                            <span class="uppercase tracking-widest font-sans font-medium">Secured by Stripe (Mock)</span>
+                        </div>
+                        <p>This is a simulated checkout. Do not use real card numbers.</p>
+                    </div>
+
+                </form>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<style>
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(18, 18, 18, 0.1);
+  border-radius: 20px;
+}
+</style>

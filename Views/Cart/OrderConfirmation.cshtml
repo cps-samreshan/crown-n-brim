@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Order Complete";
+}
+
+<div class="min-h-screen bg-crown-cream flex items-center justify-center px-4 relative overflow-hidden">
+    
+    <!-- Celebration Elements -->
+    <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-crown-cyan/10 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-crown-crimson/5 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+
+    <div class="max-w-md w-full text-center relative z-10 p-8 sm:p-12 bg-white/60 backdrop-blur-md rounded-3xl border border-white/40 shadow-xl">
+        
+        <div class="mx-auto w-20 h-20 bg-crown-charcoal rounded-full flex items-center justify-center shadow-2xl mb-8 transform -translate-y-4">
+             <svg class="w-10 h-10 text-crown-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+             </svg>
+        </div>
+
+        <h1 class="font-display text-4xl font-bold text-crown-charcoal mb-2">Order Secured.</h1>
+        <p class="font-sans text-crown-charcoal/70 mb-8 leading-relaxed">Your piece of luxury is being prepared. Order #<span class="font-bold tabular-nums text-crown-charcoal tracking-wide bg-crown-charcoal/5 px-2 py-1 rounded">@ViewBag.OrderId</span> has been confirmed.</p>
+
+        <div class="space-y-4">
+            <a asp-controller="Home" asp-action="Index" class="w-full h-12 flex flex-col items-center justify-center bg-crown-charcoal text-crown-cream uppercase tracking-widest text-xs font-bold rounded-lg hover:bg-crown-crimson transition-colors">
+                Return to Collection
+            </a>
+            <a href="#" class="w-full h-12 flex flex-col items-center justify-center bg-transparent border-2 border-crown-charcoal text-crown-charcoal uppercase tracking-widest text-xs font-bold rounded-lg hover:bg-crown-charcoal/5 transition-colors">
+                View Receipt
+            </a>
+        </div>
+        
+    </div>
+</div>

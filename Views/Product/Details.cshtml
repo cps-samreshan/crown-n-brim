@@ -1,0 +1,115 @@
+@model CrownAndBrim.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="min-h-screen bg-wavy-split relative overflow-hidden">
+    
+    <!-- Background Accents -->
+    <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-crown-cream/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-crown-charcoal/5 rounded-full blur-3xl translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 pt-12 pb-32">
+        <!-- Back Navigation -->
+        <a asp-controller="Home" asp-action="Index" class="inline-flex items-center text-sm font-medium text-crown-charcoal/70 hover:text-crown-crimson transition-colors mb-12 relative z-10">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            BACK TO COLLECTION
+        </a>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Left: Floating Product Imagery -->
+            <div class="relative w-full aspect-square flex items-center justify-center order-1 lg:order-none">
+                <!-- Large decorative circle behind product -->
+                <div class="absolute inset-4 bg-white shadow-[0_35px_60px_-15px_rgba(0,0,0,0.05)] rounded-full border border-white/20"></div>
+                
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model.Name" class="relative z-10 w-4/5 h-auto drop-shadow-2xl hover:scale-105 transition-transform duration-700 ease-out" />
+                }
+                else
+                {
+                     <div class="relative z-10 w-64 h-64 md:w-96 md:h-96 bg-crown-cream rounded-full drop-shadow-2xl flex items-center justify-center border border-crown-charcoal/5 hover:scale-105 transition-transform duration-700 ease-out">
+                         <span class="font-display italic text-2xl text-crown-charcoal/30">CROWN & BRIM</span>
+                     </div>
+                }
+            </div>
+
+            <!-- Right: Product Details & Parameters -->
+            <div class="relative z-10 flex flex-col justify-center order-2 lg:order-none">
+                
+                <h1 class="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-crown-charcoal mb-4 leading-none tracking-tight">@Model.Name</h1>
+                
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="font-sans text-2xl font-medium">@Model.Price.ToString("C")</span>
+                    <div class="h-4 w-px bg-crown-charcoal/20"></div>
+                    <div class="flex items-center text-crown-charcoal/80">
+                         <!-- Dummy Stars -->
+                         <div class="flex mr-2">
+                             @for (int i = 0; i < 5; i++)
+                             {
+                                 <svg class="w-4 h-4 text-crown-charcoal" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                             }
+                         </div>
+                         <span class="text-sm font-medium">4.9 (128 Reviews)</span>
+                    </div>
+                </div>
+
+                <p class="font-sans text-crown-charcoal/80 text-lg leading-relaxed mb-12 max-w-xl">
+                    @Model.Description
+                </p>
+
+                <!-- Custom Parameter Square Buttons instead of Select Dropdowns -->
+                <div class="space-y-8 mb-12">
+                     <!-- Parameter: Material -->
+                     <div>
+                         <h3 class="font-display text-sm uppercase tracking-widest text-crown-charcoal/60 mb-3">Material</h3>
+                         <div class="flex flex-wrap gap-3">
+                             <button type="button" class="px-6 py-3 border-2 border-crown-charcoal bg-crown-charcoal text-crown-cream font-medium text-sm rounded-lg hover:shadow-lg transition-all">@Model.Material</button>
+                             <!-- More mocked options to show the UI intent -->
+                             <button type="button" class="px-6 py-3 border-2 border-crown-charcoal/20 text-crown-charcoal/60 font-medium text-sm rounded-lg hover:border-crown-charcoal hover:text-crown-charcoal transition-all">Suede</button>
+                         </div>
+                     </div>
+                     
+                     <!-- Parameter: Brim Style -->
+                     <div>
+                         <h3 class="font-display text-sm uppercase tracking-widest text-crown-charcoal/60 mb-3">Brim Style</h3>
+                         <div class="flex flex-wrap gap-3">
+                             <button type="button" class="px-6 py-3 border-2 border-crown-charcoal bg-crown-charcoal text-crown-cream font-medium text-sm rounded-lg hover:shadow-lg transition-all">@Model.BrimStyle</button>
+                             <button type="button" class="px-6 py-3 border-2 border-crown-charcoal/20 text-crown-charcoal/60 font-medium text-sm rounded-lg hover:border-crown-charcoal hover:text-crown-charcoal transition-all">Flat</button>
+                         </div>
+                     </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Sticky Action Bar for Mobile/Desktop Checkout -->
+<div class="fixed bottom-0 left-0 w-full z-50 backdrop-blur-xl bg-white/40 border-t border-white/30 px-4 py-4 md:py-6 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.1)]">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        
+        <div class="hidden md:block">
+            <h3 class="font-display font-medium text-xl text-crown-charcoal">@Model.Name</h3>
+            <p class="font-sans text-sm text-crown-charcoal/70 uppercase">@Model.Price.ToString("C")</p>
+        </div>
+
+        <form asp-controller="Cart" asp-action="AddToCart" method="post" class="flex items-center w-full md:w-auto gap-4">
+            <input type="hidden" name="productId" value="@Model.Id" />
+            
+            <!-- Minimal Quantity Stepper inside the bar -->
+            <div class="flex items-center border border-crown-charcoal/20 rounded-lg bg-white/50 w-32 shrink-0">
+                <button type="button" class="w-10 h-12 flex items-center justify-center text-crown-charcoal hover:text-crown-cyan transition-colors" onclick="document.getElementById('qty').value = Math.max(1, parseInt(document.getElementById('qty').value) - 1)">-</button>
+                <input type="number" id="qty" name="quantity" value="1" min="1" max="@Model.StockQuantity" class="w-full text-center bg-transparent border-none focus:ring-0 p-0 font-medium text-crown-charcoal" />
+                <button type="button" class="w-10 h-12 flex items-center justify-center text-crown-charcoal hover:text-crown-cyan transition-colors" onclick="document.getElementById('qty').value = Math.min(@Model.StockQuantity, parseInt(document.getElementById('qty').value) + 1)">+</button>
+            </div>
+            
+            <!-- Massive Unapologetic CTA (Electric Cyan focus, Crimson hover) -->
+            <button type="submit" class="w-full md:w-64 bg-crown-cyan text-crown-charcoal text-sm font-bold tracking-widest uppercase h-12 rounded-lg hover:bg-crown-crimson hover:text-white transition-all duration-300 shadow-[0_0_20px_rgba(0,255,255,0.4)] hover:shadow-[0_0_20px_rgba(220,20,60,0.6)]">
+                Add To Cart
+            </button>
+        </form>
+        
+    </div>
+</div>
